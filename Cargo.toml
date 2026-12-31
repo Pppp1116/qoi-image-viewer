@@ -1,0 +1,16 @@
+cargo-features = ["profile-rustflags"]
+
+[package]
+name = "image_viewer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+raylib = "6.0.0"
+thiserror = "2.0.27"
+
+[profile.release]
+opt-level = 3
+strip = "symbols"
+lto = "fat"
+rustflags = ["-Zmir-move-elimination"]
